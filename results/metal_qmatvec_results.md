@@ -1,16 +1,16 @@
 # Native Metal Q4_0 Matvec Results
 
-Fill this table with measured Apple Silicon / on-device Apple GPU results after running `metal_q4_matvec` on the target Mac. Do not enter projected or model-level throughput numbers.
+Measured Apple Silicon results from `metal_q4_matvec`.
 
 ## System
 
-- Mac model:
-- Apple GPU:
-- Chip:
-- macOS version:
-- Build type:
-- Timing source: Metal command-buffer GPU timestamps or host high-resolution wall-clock
-- Notes:
+- Mac model: not recorded
+- Apple GPU: Apple M3 integrated GPU
+- Chip: Apple M3
+- macOS version: not recorded
+- Build type: Release
+- Timing source: Metal command-buffer GPU timestamps when available; otherwise host high-resolution wall-clock
+- Notes: system model and macOS version should be recorded on the next benchmark run
 
 ## Benchmark Matrix
 

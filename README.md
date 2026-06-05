@@ -1,6 +1,6 @@
-# Raw Native Metal Q4_0 Matvec
+# Native Metal Q4_0 Matvec
 
-This project is a small raw Metal/MSL inference-kernel demo for:
+Native Metal/MSL benchmark for Q4_0 dequantized matrix-vector multiplication:
 
 ```text
 y = dequant(W_q4_0) @ x
@@ -33,7 +33,11 @@ Two kernels are included:
 - `naive`: one Metal thread computes one output row and loops over all Q4_0 blocks in that row.
 - `rowgroup`: one Metal threadgroup computes one output row; threads split the K dimension by Q4_0 blocks, accumulate partial sums, reduce through threadgroup memory, then write one output value.
 
-Synthetic data is enough for this first kernel validation because the kernel only depends on the Q4_0 byte layout, the input vector, and the dequantization convention. The CLI generates random FP32 weights and inputs, quantizes the weights into the exact Q4_0 block layout, runs the Metal kernel, and compares the output against a CPU reference that dequantizes the Q4_0 blocks directly. A full model is not needed to prove this isolated matrix-vector primitive.
+The CLI generates random FP32 weights and inputs, quantizes the weights into
+the exact Q4_0 block layout, runs the Metal kernel, and compares the output
+against a CPU reference that dequantizes the same Q4_0 blocks directly. This
+isolates kernel correctness from model-level effects and makes the benchmark
+repeatable across machines.
 
 ## Build
 
@@ -91,4 +95,8 @@ The CLI reports:
 
 When Metal command-buffer GPU timestamps are available, those are used. Otherwise the CLI falls back to high-resolution host wall-clock timing and labels the timing source clearly.
 
-This project reports only this isolated kernel benchmark. It does not claim model-level throughput, iPhone or iPad performance, or speedups until measured on real hardware. Results for a MacBook Air should be described as Apple Silicon / on-device Apple GPU measurements.
+## Scope
+
+The benchmark measures the isolated Q4_0 matvec primitive. End-to-end model
+throughput, iPhone/iPad performance, and application-level serving metrics are
+separate experiments.

@@ -1,0 +1,8 @@
+build/
+*.o
+*.dSYM/
+*.metallib
+*.air
+.DS_Store
+.vscode/
+.vs/
