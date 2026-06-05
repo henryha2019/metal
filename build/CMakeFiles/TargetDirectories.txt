@@ -1,0 +1,3 @@
+/Users/henryha/Desktop/projects/metal/build/CMakeFiles/metal_q4_matvec.dir
+/Users/henryha/Desktop/projects/metal/build/CMakeFiles/edit_cache.dir
+/Users/henryha/Desktop/projects/metal/build/CMakeFiles/rebuild_cache.dir

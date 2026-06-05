@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/metal_q4_matvec.dir/tools/metal_q4_matvec.mm.o CMakeFiles/metal_q4_matvec.dir/src/metal_context.mm.o CMakeFiles/metal_q4_matvec.dir/src/metal_qmatvec.mm.o -o metal_q4_matvec  -framework Metal -framework Foundation
